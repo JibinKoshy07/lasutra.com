@@ -81,6 +81,17 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
   they ship a visible watermark and are unlicensed. Only use free-licence
   sources (Pexels/Unsplash/Commons) or original artwork.
 
+## Kubernetes (k3s)
+- Manifests: `k8s/yaml/k8s.yml` (namespace, ConfigMap, PVCs, Postgres, API, web,
+  Ingress). Secrets: `k8s/secret.example.yaml` -> copy to `k8s/secret.yaml`
+  (gitignored). Runbook: `k8s/README.md`.
+- Assumes k3s defaults: `traefik` ingress class + `local-path` storage class.
+- Single entrypoint: Ingress -> `web` (nginx), which proxies `/api` and
+  `/uploads` to `api`. The API is never exposed directly.
+- Keep `api` at 1 replica: it runs migrations + seed on boot.
+- Images `jibu07/lasutra-api:1.0` / `jibu07/lasutra-web:1.0`; push to a registry
+  or `docker save | sudo k3s ctr images import -` (imagePullPolicy IfNotPresent).
+
 ## Auth & security
 - bcrypt password hashing; stateless JWT (`JWT_SECRET`, `JWT_EXPIRES_IN`).
 - Middleware `requireUser` / `requireAdmin` (`backend/src/middleware/auth.js`).

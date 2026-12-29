@@ -238,6 +238,15 @@ included nginx config shows one way).
 
 ---
 
-## 9. License
+## 9. Kubernetes (k3s)
+
+Production-ish manifests live in [`k8s/`](k8s/): a full bundle at
+[`k8s/yaml/k8s.yml`](k8s/yaml/k8s.yml), a secret template, and a step-by-step
+[`k8s/README.md`](k8s/README.md). It assumes the k3s defaults (Traefik ingress,
+`local-path` storage) and a single API replica.
+
+---
+
+## 10. License
 
 Provided as-is for the LASUTRA project.
