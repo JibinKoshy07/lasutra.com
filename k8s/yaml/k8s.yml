@@ -148,7 +148,7 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
-          startupProbe:            # up to 5 min for first-boot initdb on slow ARM disks
+          startupProbe:            # up to 10 min for first-boot initdb on slow ARM disks
             exec:
               command: ["sh", "-c", "pg_isready -h 127.0.0.1 -p 5432 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
             periodSeconds: 5
@@ -210,7 +210,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: api
-          image: jibu07/lasutra-api:1.0
+          image: jibu07/lasutra-api:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -286,7 +286,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: web
-          image: jibu07/lasutra-web:1.0
+          image: jibu07/lasutra-web:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

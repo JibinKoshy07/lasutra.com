@@ -19,8 +19,8 @@ to it, so every response also gets nginx's security headers.
 ## 1. Build the images
 
 ```bash
-docker build -t jibu07/lasutra-api:1.0 ./backend
-docker build -t jibu07/lasutra-web:1.0 ./frontend
+docker build -t jibu07/lasutra-api:1.1 ./backend
+docker build -t jibu07/lasutra-web:1.1 ./frontend
 ```
 
 ## 2. Make them available to k3s (choose one)
@@ -28,8 +28,8 @@ docker build -t jibu07/lasutra-web:1.0 ./frontend
 **A. Push to a registry** (best for multi-node):
 
 ```bash
-docker push jibu07/lasutra-api:1.0
-docker push jibu07/lasutra-web:1.0
+docker push jibu07/lasutra-api:1.1
+docker push jibu07/lasutra-web:1.1
 ```
 
 If the registry is private, add an `imagePullSecret` to both Deployments.
@@ -37,7 +37,7 @@ If the registry is private, add an `imagePullSecret` to both Deployments.
 **B. Import straight into k3s containerd** (single node, no registry):
 
 ```bash
-docker save jibu07/lasutra-api:1.0 jibu07/lasutra-web:1.0 | sudo k3s ctr images import -
+docker save jibu07/lasutra-api:1.1 jibu07/lasutra-web:1.1 | sudo k3s ctr images import -
 sudo k3s ctr images ls | grep lasutra
 ```
 
