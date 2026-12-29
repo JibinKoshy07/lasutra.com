@@ -118,6 +118,16 @@ spec:
         - name: postgres
           image: postgres:16-alpine
           imagePullPolicy: IfNotPresent
+          # Run directly as the postgres user (uid 70) instead of root+gosu.
+          # On some ARM/containerd setups gosu stalls before initdb ever runs;
+          # skipping the root drop-step avoids that. The init container has
+          # already chowned the data volume to this uid.
+          securityContext:
+            runAsUser: 70
+            runAsGroup: 70
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
           ports:
             - name: postgres
               containerPort: 5432
