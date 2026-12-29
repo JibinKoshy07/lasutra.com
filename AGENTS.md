@@ -134,7 +134,7 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
   nginx 403 permission bug.
 
 ## Workflow Rules (standing)
-1. Always push to git after changes (`git push`); branch is `release/v2`.
+1. Always push to git after changes: commit on `main` and `git push origin main`.
 2. Keep brand tokens consistent: LASUTRA uses a modern monochrome "ink + paper"
    theme — near-black `--brand`/`--brand-deep`, off-white `--cream`, and a single
    signal-orange `--accent`. Display headings use **Space Grotesk**, body copy
