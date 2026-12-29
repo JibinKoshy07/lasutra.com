@@ -1,8 +1,8 @@
 {
-  "name": "zaraz-boutique-api",
+  "name": "lasutra-api",
   "version": "2.0.0",
   "private": true,
-  "description": "Zaraz Boutique - saree e-commerce REST API",
+  "description": "LASUTRA - t-shirt e-commerce REST API",
   "main": "src/index.js",
   "engines": {
     "node": ">=20"

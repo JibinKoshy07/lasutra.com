@@ -1,4 +1,4 @@
-name: zaraz-boutique
+name: lasutra
 
 services:
   # ---------------------------------------------------------------------------
@@ -7,12 +7,12 @@ services:
   # ---------------------------------------------------------------------------
   db:
     image: postgres:16-alpine
-    container_name: zaraz-pg
+    container_name: lasutra-pg
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_USER:-zaraz_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-zaraz_password}
-      POSTGRES_DB: ${DB_NAME:-zaraz}
+      POSTGRES_USER: ${DB_USER:-lasutra_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lasutra_password}
+      POSTGRES_DB: ${DB_NAME:-lasutra}
       # Deterministic collation keeps text sorting identical across machines.
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
     volumes:
@@ -21,13 +21,13 @@ services:
       # Exposed for local inspection only; remove in a hardened deployment.
       - "${DB_PORT_HOST:-5432}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-zaraz_user} -d ${DB_NAME:-zaraz}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-lasutra_user} -d ${DB_NAME:-lasutra}"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 20s
     networks:
-      - zaraz
+      - lasutra
 
   # ---------------------------------------------------------------------------
   # API - Express + pg. On boot it waits for the database, applies migrations,
@@ -37,7 +37,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: zaraz-api
+    container_name: lasutra-api
     restart: unless-stopped
     depends_on:
       db:
@@ -48,9 +48,9 @@ services:
 
       DB_HOST: db
       DB_PORT: 5432
-      DB_NAME: ${DB_NAME:-zaraz}
-      DB_USER: ${DB_USER:-zaraz_user}
-      DB_PASSWORD: ${DB_PASSWORD:-zaraz_password}
+      DB_NAME: ${DB_NAME:-lasutra}
+      DB_USER: ${DB_USER:-lasutra_user}
+      DB_PASSWORD: ${DB_PASSWORD:-lasutra_password}
       DB_POOL_MAX: ${DB_POOL_MAX:-10}
       DB_SSL: "false"
 
@@ -101,7 +101,7 @@ services:
       retries: 5
       start_period: 40s
     networks:
-      - zaraz
+      - lasutra
 
   # ---------------------------------------------------------------------------
   # Web - nginx serving the storefront + admin console and proxying /api.
@@ -110,7 +110,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: zaraz-web
+    container_name: lasutra-web
     restart: unless-stopped
     depends_on:
       api:
@@ -126,15 +126,15 @@ services:
       retries: 5
       start_period: 10s
     networks:
-      - zaraz
+      - lasutra
 
 volumes:
   db-data:
-    name: zaraz-db-data
+    name: lasutra-db-data
   uploads-data:
-    name: zaraz-uploads
+    name: lasutra-uploads
 
 networks:
-  zaraz:
-    name: zaraz-network
+  lasutra:
+    name: lasutra-network
     driver: bridge

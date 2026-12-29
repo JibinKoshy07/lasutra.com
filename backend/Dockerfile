@@ -1,4 +1,4 @@
-# --- Zaraz Boutique API -----------------------------------------------------
+# --- LASUTRA API -----------------------------------------------------
 FROM node:20-alpine
 
 # `tini` gives us correct signal handling so SIGTERM actually stops the server.

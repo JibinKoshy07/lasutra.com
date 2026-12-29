@@ -1,4 +1,4 @@
-# --- Zaraz Boutique web (static storefront + admin) ------------------------
+# --- LASUTRA web (static storefront + admin) ------------------------
 FROM nginx:1.27-alpine
 
 # The official image runs envsubst over /etc/nginx/templates/*.template at

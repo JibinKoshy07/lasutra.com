@@ -1,28 +1,28 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: zaraz
+  name: lasutra
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: zaraz-config
-  namespace: zaraz
+  name: lasutra-config
+  namespace: lasutra
 data:
   NODE_ENV: "production"
   PORT: "4000"
   DB_HOST: "db"
   DB_PORT: "5432"
-  DB_NAME: "zaraz"
-  DB_USER: "zaraz_user"
+  DB_NAME: "lasutra"
+  DB_USER: "lasutra_user"
   DB_POOL_MAX: "10"
   DB_SSL: "false"
-  API_PUBLIC_URL: "https://www.zarazboutique.in"
-  ALLOWED_ORIGINS: "https://www.zarazboutique.in,https://zarazboutique.in"
-  ADMIN_EMAIL: "admin@zarazboutique.in"
+  API_PUBLIC_URL: "https://www.lasutra.in"
+  ALLOWED_ORIGINS: "https://www.lasutra.in,https://lasutra.in"
+  ADMIN_EMAIL: "admin@lasutra.in"
   ADMIN_NAME: "Store Admin"
   JWT_EXPIRES_IN: "7d"
-  ADMIN_EMAIL: "admin@zarazboutique.in"
+  ADMIN_EMAIL: "admin@lasutra.in"
   ADMIN_NAME: "Store Admin"
   SEED_ON_START: "true"
   STORAGE_DRIVER: "local"
@@ -33,8 +33,8 @@ data:
   PAYMENT_COD_ENABLED: "true"
   PAYMENT_UPI_ENABLED: "true"
   PAYMENT_CARD_ENABLED: "true"
-  PAYMENT_UPI_VPA: "zarazboutique@upi"
-  CONTACT_FORM_EMAIL: "support@zarazboutique.in"
+  PAYMENT_UPI_VPA: "lasutra@upi"
+  CONTACT_FORM_EMAIL: "support@lasutra.in"
   SHIPPING_FLAT_RATE: "0"
   SHIPPING_FREE_ABOVE: "0"
   RATE_LIMIT_MAX: "300"
@@ -44,7 +44,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: db-data
-  namespace: zaraz
+  namespace: lasutra
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: local-path
@@ -56,7 +56,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: uploads-data
-  namespace: zaraz
+  namespace: lasutra
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: local-path
@@ -69,7 +69,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: db
-  namespace: zaraz
+  namespace: lasutra
 spec:
   replicas: 1
   strategy:
@@ -86,9 +86,9 @@ spec:
           ports:
             - containerPort: 5432
           env:
-            - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: zaraz-config, key: DB_USER } } }
-            - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: zaraz-config, key: DB_NAME } } }
-            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: zaraz-secrets, key: DB_PASSWORD } } }
+            - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: lasutra-config, key: DB_USER } } }
+            - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: lasutra-config, key: DB_NAME } } }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: lasutra-secrets, key: DB_PASSWORD } } }
             - { name: POSTGRES_INITDB_ARGS, value: "--encoding=UTF8 --locale=C" }
             - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
           volumeMounts:
@@ -109,7 +109,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: db
-  namespace: zaraz
+  namespace: lasutra
 spec:
   selector: { app: db }
   ports:
@@ -120,7 +120,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: api
-  namespace: zaraz
+  namespace: lasutra
 spec:
   replicas: 1
   strategy:
@@ -133,16 +133,16 @@ spec:
     spec:
       containers:
         - name: api
-          image: jibu07/zaraz-api:1.0
+          image: jibu07/lasutra-api:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4000
           envFrom:
-            - configMapRef: { name: zaraz-config }
+            - configMapRef: { name: lasutra-config }
           env:
-            - { name: DB_PASSWORD, valueFrom: { secretKeyRef: { name: zaraz-secrets, key: DB_PASSWORD } } }
-            - { name: JWT_SECRET, valueFrom: { secretKeyRef: { name: zaraz-secrets, key: JWT_SECRET } } }
-            - { name: ADMIN_PASSWORD, valueFrom: { secretKeyRef: { name: zaraz-secrets, key: ADMIN_PASSWORD } } }
+            - { name: DB_PASSWORD, valueFrom: { secretKeyRef: { name: lasutra-secrets, key: DB_PASSWORD } } }
+            - { name: JWT_SECRET, valueFrom: { secretKeyRef: { name: lasutra-secrets, key: JWT_SECRET } } }
+            - { name: ADMIN_PASSWORD, valueFrom: { secretKeyRef: { name: lasutra-secrets, key: ADMIN_PASSWORD } } }
           volumeMounts:
             - { name: uploads, mountPath: /app/uploads }
           startupProbe:
@@ -166,7 +166,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: api
-  namespace: zaraz
+  namespace: lasutra
 spec:
   selector: { app: api }
   ports:
@@ -176,7 +176,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: api-nodeport
-  namespace: zaraz
+  namespace: lasutra
 spec:
   type: NodePort
   selector: { app: api }
@@ -190,7 +190,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web
-  namespace: zaraz
+  namespace: lasutra
 spec:
   replicas: 1
   selector:
@@ -201,7 +201,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: jibu07/zaraz-web:1.0
+          image: jibu07/lasutra-web:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
@@ -221,7 +221,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: web
-  namespace: zaraz
+  namespace: lasutra
 spec:
   selector: { app: web }
   ports:
@@ -231,7 +231,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: web-nodeport
-  namespace: zaraz
+  namespace: lasutra
 spec:
   type: NodePort
   selector: { app: web }
@@ -243,12 +243,12 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: zaraz
-  namespace: zaraz
+  name: lasutra
+  namespace: lasutra
 spec:
   ingressClassName: traefik
   rules:
-    - host: www.zarazboutique.in
+    - host: www.lasutra.in
       http:
         paths:
           - path: /api
@@ -263,7 +263,7 @@ spec:
               service:
                 name: web
                 port: { number: 80 }
-    - host: zarazboutique.in
+    - host: lasutra.in
       http:
         paths:
           - path: /api

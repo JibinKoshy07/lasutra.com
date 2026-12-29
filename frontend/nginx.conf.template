@@ -1,4 +1,4 @@
-# Zaraz Boutique web server.
+# LASUTRA web server.
 #
 # The storefront and admin console are plain static files, so they are served
 # directly. All API traffic is proxied to the backend service, which means the

@@ -3,17 +3,17 @@
  *
  * The base URL is always derived from the current page, so the same build works
  * on localhost, in Docker, and behind any reverse proxy — never hard-code a host.
- * Override order: window.ZARAZ_API_URL -> localStorage -> same-origin /api.
+ * Override order: window.LASUTRA_API_URL -> localStorage -> same-origin /api.
  * Docker serves the app and proxies /api to the backend, so same-origin is right
  * in every deployed case.
  */
 (function () {
   const isFile = window.location.protocol === 'file:';
   const override =
-    window.ZARAZ_API_URL ||
+    window.LASUTRA_API_URL ||
     (() => {
       try {
-        return localStorage.getItem('zaraz_api_url');
+        return localStorage.getItem('lasutra_api_url');
       } catch {
         return null;
       }
@@ -24,8 +24,8 @@
     // Opening the HTML straight off disk needs an explicit backend address.
     (isFile ? 'http://localhost:4000/api' : `${window.location.origin}/api`);
 
-  const TOKEN_KEY = 'zaraz_token';
-  const ADMIN_TOKEN_KEY = 'zaraz_admin_token';
+  const TOKEN_KEY = 'lasutra_token';
+  const ADMIN_TOKEN_KEY = 'lasutra_admin_token';
 
   const getToken = () => localStorage.getItem(TOKEN_KEY);
   const getAdminToken = () => localStorage.getItem(ADMIN_TOKEN_KEY);

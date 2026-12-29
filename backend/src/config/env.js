@@ -34,9 +34,9 @@ const env = {
   db: {
     host: process.env.DB_HOST || 'localhost',
     port: int(process.env.DB_PORT, 5432),
-    name: process.env.DB_NAME || 'zaraz',
-    user: process.env.DB_USER || 'zaraz_user',
-    password: process.env.DB_PASSWORD || 'zaraz_password',
+    name: process.env.DB_NAME || 'lasutra',
+    user: process.env.DB_USER || 'lasutra_user',
+    password: process.env.DB_PASSWORD || 'lasutra_password',
     // Small pools keep the API and the one-shot migration container from
     // exhausting PostgreSQL's default 100 connection slots.
     poolMax: int(process.env.DB_POOL_MAX, 10),
@@ -46,7 +46,7 @@ const env = {
   jwt: {
     secret: process.env.JWT_SECRET || '',
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
-    issuer: 'zaraz-boutique',
+    issuer: 'lasutra',
   },
 
   cors: {

@@ -16,8 +16,8 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
 
 ## Docker (primary way to run)
 - `docker compose up -d --build` → web :8080, api :4000, db :5432.
-- Services: `db` (postgres:16-alpine, container `zaraz-pg`), `api` (`zaraz-api`),
-  `web` (`zaraz-web`). Volumes `zaraz-db-data`, `zaraz-uploads`.
+- Services: `db` (postgres:16-alpine, container `lasutra-pg`), `api` (`lasutra-api`),
+  `web` (`lasutra-web`). Volumes `lasutra-db-data`, `lasutra-uploads`.
 - Compose requires `JWT_SECRET` (`.env.example` → `.env`).
 - Docker needs sudo in this sandbox: `sudo docker ps`, `sudo docker compose …`.
 - ⚠ Four footguns that broke the build/runtime once — keep them fixed:
@@ -77,9 +77,7 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
 - `frontend/admin/` — admin console (own CSS/JS under `assets/`).
 - Storefront imagery hotlinks **Unsplash** photos (free licence) for the hero,
   category tiles and product shots; `frontend/assets/js/pages/home.js` holds a
-  `CATEGORY_IMAGES` fallback map keyed by category name. The legacy
-  `frontend/assets/img/hero-saree-mannequin.svg` is unused after the LASUTRA
-  rebrand. **Never commit stock previews** (e.g. iStock/Shutterstock comps) —
+  `CATEGORY_IMAGES` fallback map keyed by category name. **Never commit stock previews** (e.g. iStock/Shutterstock comps) —
   they ship a visible watermark and are unlicensed. Only use free-licence
   sources (Pexels/Unsplash/Commons) or original artwork.
 

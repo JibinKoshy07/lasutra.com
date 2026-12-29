@@ -8,17 +8,17 @@
 (function () {
   const isFile = window.location.protocol === 'file:';
   const override =
-    window.ZARAZ_API_URL ||
+    window.LASUTRA_API_URL ||
     (() => {
       try {
-        return localStorage.getItem('zaraz_api_url');
+        return localStorage.getItem('lasutra_api_url');
       } catch {
         return null;
       }
     })();
   const base = override || (isFile ? 'http://localhost:4000/api' : `${window.location.origin}/api`);
 
-  const TOKEN_KEY = 'zaraz_admin_token';
+  const TOKEN_KEY = 'lasutra_admin_token';
 
   const getToken = () => localStorage.getItem(TOKEN_KEY);
   const setToken = (token) => {

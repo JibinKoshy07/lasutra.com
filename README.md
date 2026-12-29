@@ -87,7 +87,7 @@ Browser ──► web (nginx :80) ──┬─► static storefront + admin cons
   the same build works locally, in Docker and behind any reverse proxy.
 - The API owns all business logic and talks to PostgreSQL through a connection
   pool. Uploaded images are served from a volume mounted into the API container.
-- The database is a named volume (`zaraz-db-data`), so data survives rebuilds.
+- The database is a named volume (`lasutra-db-data`), so data survives rebuilds.
 
 ### Repository layout
 
@@ -216,8 +216,8 @@ Requires Node.js 20+ and a reachable PostgreSQL instance.
 cd backend
 npm install
 # Point the app at your database, e.g.:
-export DB_HOST=localhost DB_PORT=5432 DB_NAME=zaraz \
-       DB_USER=zaraz_user DB_PASSWORD=zaraz_password \
+export DB_HOST=localhost DB_PORT=5432 DB_NAME=lasutra \
+       DB_USER=lasutra_user DB_PASSWORD=lasutra_password \
        JWT_SECRET=dev-secret PORT=4000
 npm run dev        # or: node src/index.js
 ```
