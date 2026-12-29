@@ -3,23 +3,23 @@
   const { escapeHtml, renderSkeletons, ICONS, toast } = window.UI;
 
   const VALUE_ITEMS = [
-    { icon: 'truck', title: 'Free shipping over ₹4,999', text: 'Delivered in 3–6 working days' },
-    { icon: 'shield', title: 'Authentic handloom', text: 'Direct from weaver clusters' },
-    { icon: 'sparkle', title: 'Free blouse piece', text: 'Unstitched with every saree' },
-    { icon: 'phone', title: 'Personal styling help', text: 'Talk to us on WhatsApp' },
+    { icon: 'truck', title: 'Free shipping over ₹1,499', text: 'Delivered in 2–4 working days' },
+    { icon: 'shield', title: '240 GSM organic cotton', text: 'Heavyweight, never see-through' },
+    { icon: 'sparkle', title: '30-day free returns', text: 'Wear it, love it or send it back' },
+    { icon: 'phone', title: 'Sizing help on chat', text: 'Talk to us on WhatsApp' },
   ];
 
   // Fallback imagery keeps category tiles looking complete when a category has
   // no image set in the admin console.
   const CATEGORY_IMAGES = {
-    'Banarasi Silk': 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=700&q=80',
-    Kanjeevaram: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=700&q=80',
-    Chiffon: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80',
-    Georgette: 'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=700&q=80',
-    'Cotton Handloom': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&q=80',
-    Organza: 'https://images.unsplash.com/photo-1622630998477-20aa696ecb05?w=700&q=80',
-    'Bridal Couture': 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=700&q=80',
-    'Designer Party Wear': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=700&q=80',
+    'Graphic Tees': 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=700&q=80',
+    Oversized: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=80',
+    Essentials: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80',
+    'Crop Tops': 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=700&q=80',
+    'Long Sleeve': 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=700&q=80',
+    Polo: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=700&q=80',
+    Premium: 'https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=700&q=80',
+    'Vintage Wash': 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700&q=80',
   };
 
   const categoryImage = (category) => category.image || CATEGORY_IMAGES[category.name] || '';
@@ -41,7 +41,7 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       form.reset();
-      toast('Thank you for subscribing to Zaraz.', 'success');
+      toast('Thanks for subscribing to LASUTRA.', 'success');
     });
   };
 
@@ -57,10 +57,10 @@
         .map(
           (category) => `
         <a class="category-card" href="shop.html?category=${category.id}">
-          <img src="${escapeHtml(categoryImage(category))}" alt="${escapeHtml(category.name)} sarees" loading="lazy" />
+          <img src="${escapeHtml(categoryImage(category))}" alt="${escapeHtml(category.name)} tees" loading="lazy" />
           <div class="category-card-body">
             <h3>${escapeHtml(category.name)}</h3>
-            <span>${category.productCount || 0} design${category.productCount === 1 ? '' : 's'}</span>
+            <span>${category.productCount || 0} style${category.productCount === 1 ? '' : 's'}</span>
           </div>
         </a>`
         )

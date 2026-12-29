@@ -29,7 +29,7 @@
   const renderRows = () => {
     const tbody = document.querySelector('[data-categories-body]');
     if (!categories.length) {
-      tbody.innerHTML = emptyRow(5, 'No categories yet. Create your first weave category.', 'Add category', 'data-new-category');
+      tbody.innerHTML = emptyRow(5, 'No categories yet. Create your first product category.', 'Add category', 'data-new-category');
       tbody.querySelector('[data-new-category]')?.addEventListener('click', () => openForm());
       return;
     }

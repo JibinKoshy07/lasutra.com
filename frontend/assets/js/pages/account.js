@@ -48,7 +48,7 @@
                 <div class="tl-dot">${ICONS.check}</div>
                 <div>
                   <div class="tl-status">${escapeHtml(entry.status)}</div>
-                  <div class="tl-time">${dateTime(entry.createdAt)} · ${escapeHtml(entry.actor === 'customer' ? 'You' : 'Zaraz team')}</div>
+                  <div class="tl-time">${dateTime(entry.createdAt)} · ${escapeHtml(entry.actor === 'customer' ? 'You' : 'LASUTRA team')}</div>
                   ${entry.note ? `<div class="tl-note">${escapeHtml(entry.note)}</div>` : ''}
                 </div>
               </div>`

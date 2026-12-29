@@ -82,11 +82,11 @@ const env = {
     codEnabled: bool(process.env.PAYMENT_COD_ENABLED, true),
     upiEnabled: bool(process.env.PAYMENT_UPI_ENABLED, true),
     cardEnabled: bool(process.env.PAYMENT_CARD_ENABLED, true),
-    upiVpa: process.env.PAYMENT_UPI_VPA || 'zarazboutique@upi',
+    upiVpa: process.env.PAYMENT_UPI_VPA || 'lasutra@upi',
   },
 
   contact: {
-    recipient: process.env.CONTACT_FORM_EMAIL || 'support@zarazboutique.in',
+    recipient: process.env.CONTACT_FORM_EMAIL || 'hello@lasutra.com',
   },
 
   rateLimit: {

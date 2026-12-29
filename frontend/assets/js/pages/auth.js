@@ -35,7 +35,7 @@
         password: values.password,
       });
       API.setToken(token);
-      toast(`Welcome to Zaraz, ${user.name.split(' ')[0]}.`, 'success');
+      toast(`Welcome to LASUTRA, ${user.name.split(' ')[0]}.`, 'success');
       redirectAfterAuth();
     }, { busyLabel: 'Creating account' });
   };

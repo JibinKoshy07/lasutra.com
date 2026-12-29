@@ -99,14 +99,14 @@
     ).join('');
 
     host.innerHTML = `
-      <div class="announce">Complimentary shipping across India on orders above ₹4,999 &nbsp;•&nbsp; Handpicked sarees, woven to last</div>
+      <div class="announce">Free shipping on orders over ₹1,499 &nbsp;•&nbsp; Heavyweight tees, made to last</div>
       <header class="site-header">
         <div class="nav-backdrop" data-nav-backdrop></div>
         <div class="container container-wide header-inner">
           <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>${ICONS.menu}</button>
           <a class="brand" href="index.html">
-            <span class="brand-name">Zaraz</span>
-            <span class="brand-tag">Boutique</span>
+            <span class="brand-name">LASUTRA</span>
+            <span class="brand-tag">Heavyweight Tees</span>
           </a>
           <nav class="nav" id="primary-nav" data-nav aria-hidden="true" aria-label="Primary">
             <button class="icon-btn nav-close" type="button" aria-label="Close menu" data-nav-close>${ICONS.close}</button>
@@ -145,8 +145,8 @@
         <div class="container">
           <div class="footer-grid">
             <div class="footer-about">
-              <span class="brand-name">Zaraz</span>
-              <p>Handpicked sarees from weaver clusters across India - Banarasi, Kanjeevaram, handloom cotton and modern designer drapes.</p>
+              <span class="brand-name">LASUTRA</span>
+              <p>Heavyweight organic cotton tees made to be worn on repeat - graphic, oversized and everyday essentials with a fit you can trust.</p>
               <div class="socials">
                 <a href="#" aria-label="Instagram">${ICONS.sparkle}</a>
                 <a href="#" aria-label="Email">${ICONS.mail}</a>
@@ -156,7 +156,7 @@
             <div>
               <h4>Shop</h4>
               <ul>
-                <li><a href="shop.html">All Sarees</a></li>
+                <li><a href="shop.html">All Tees</a></li>
                 <li><a href="shop.html?featured=true">Featured</a></li>
                 <li><a href="shop.html?new=true">New Arrivals</a></li>
                 <li><a href="shop.html?bestseller=true">Bestsellers</a></li>
@@ -168,12 +168,12 @@
                 <li><a href="contact.html">Contact Us</a></li>
                 <li><a href="account.html">My Orders</a></li>
                 <li><a href="about.html">About Us</a></li>
-                <li><a href="about.html#care">Saree Care</a></li>
+                <li><a href="about.html#care">Tee Care</a></li>
               </ul>
             </div>
             <div>
               <h4>Stay in touch</h4>
-              <p class="small">New weaves, festive edits and early access - straight to your inbox.</p>
+              <p class="small">New drops, restocks and early access - straight to your inbox.</p>
               <form class="newsletter-form" data-newsletter>
                 <input class="input" type="email" name="email" placeholder="Your email address" required aria-label="Email address" />
                 <button class="btn" type="submit">Join</button>
@@ -181,8 +181,8 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© ${new Date().getFullYear()} Zaraz Boutique. All rights reserved.</span>
-            <span>Crafted in India · Secure checkout</span>
+            <span>© ${new Date().getFullYear()} LASUTRA. All rights reserved.</span>
+            <span>Designed in Mumbai · Secure checkout</span>
           </div>
         </div>
       </footer>`;
@@ -191,7 +191,7 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       form.reset();
-      toast('Thank you for subscribing to Zaraz.', 'success');
+      toast('Thanks for subscribing to LASUTRA.', 'success');
     });
   };
 
@@ -226,12 +226,12 @@
     if (count) count.textContent = state.cart.items.length ? `${state.cart.items.length} item${state.cart.items.length > 1 ? 's' : ''}` : '';
 
     if (!state.user) {
-      body.innerHTML = `<div class="empty-state">${ICONS.user}<h3>Sign in to shop</h3><p>Create an account or sign in to start adding sarees to your bag.</p><a class="btn btn-primary" href="login.html">Sign In</a></div>`;
+      body.innerHTML = `<div class="empty-state">${ICONS.user}<h3>Sign in to shop</h3><p>Create an account or sign in to start adding tees to your bag.</p><a class="btn btn-primary" href="login.html">Sign In</a></div>`;
       foot.innerHTML = '';
       return;
     }
     if (!state.cart.items.length) {
-      body.innerHTML = `<div class="empty-state">${ICONS.bag}<h3>Your bag is empty</h3><p>Explore our handpicked sarees and add your favourites.</p><a class="btn btn-primary" href="shop.html">Start Shopping</a></div>`;
+      body.innerHTML = `<div class="empty-state">${ICONS.bag}<h3>Your bag is empty</h3><p>Explore our heavyweight tees and add your favourites.</p><a class="btn btn-primary" href="shop.html">Start Shopping</a></div>`;
       foot.innerHTML = '';
       return;
     }
@@ -336,7 +336,7 @@
           ${tags.length ? `<div class="product-tags">${tags.join('')}</div>` : ''}
         </a>
         <div class="product-body">
-          <span class="product-cat">${escapeHtml(product.categoryName || 'Saree')}</span>
+          <span class="product-cat">${escapeHtml(product.categoryName || 'Tee')}</span>
           <h3 class="product-name"><a href="product.html?id=${product.id}">${escapeHtml(product.name)}</a></h3>
           <div class="product-rating">
             <span class="stars">${stars(product.rating)}</span>
@@ -357,10 +357,10 @@
       </article>`;
   };
 
-  const renderProducts = (container, products, emptyMessage = 'No sarees matched your filters.') => {
+  const renderProducts = (container, products, emptyMessage = 'No tees matched your filters.') => {
     if (!container) return;
     if (!products.length) {
-      container.innerHTML = `<div style="grid-column:1/-1">${window.UI.emptyState({ title: 'Nothing here yet', message: emptyMessage, actionLabel: 'Browse all sarees', actionHref: 'shop.html', icon: 'search' })}</div>`;
+      container.innerHTML = `<div style="grid-column:1/-1">${window.UI.emptyState({ title: 'Nothing here yet', message: emptyMessage, actionLabel: 'Browse all tees', actionHref: 'shop.html', icon: 'search' })}</div>`;
       return;
     }
     container.innerHTML = products.map(productCard).join('');

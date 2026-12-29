@@ -1,4 +1,4 @@
-# Zaraz Boutique — Repo Knowledge (v2)
+# LASUTRA — Repo Knowledge (v2)
 
 ## Stack
 - Backend: Express + `pg` (PostgreSQL), ES modules. Entry `backend/src/index.js`
@@ -75,9 +75,11 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
 - `backend/src/services/storageService.js` — image storage (local disk).
 - `frontend/*.html` + `frontend/assets/` — storefront.
 - `frontend/admin/` — admin console (own CSS/JS under `assets/`).
-- `frontend/assets/img/hero-saree-mannequin.svg` — bespoke storefront hero
-  (mannequin in a teal + antique-gold saree). Self-hosted SVG, no external
-  hotlink. **Never commit stock previews** (e.g. iStock/Shutterstock comps) —
+- Storefront imagery hotlinks **Unsplash** photos (free licence) for the hero,
+  category tiles and product shots; `frontend/assets/js/pages/home.js` holds a
+  `CATEGORY_IMAGES` fallback map keyed by category name. The legacy
+  `frontend/assets/img/hero-saree-mannequin.svg` is unused after the LASUTRA
+  rebrand. **Never commit stock previews** (e.g. iStock/Shutterstock comps) —
   they ship a visible watermark and are unlicensed. Only use free-licence
   sources (Pexels/Unsplash/Commons) or original artwork.
 
@@ -133,12 +135,13 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
 
 ## Workflow Rules (standing)
 1. Always push to git after changes (`git push`); branch is `release/v2`.
-2. Keep brand tokens consistent: Playfair Serif headings, Turkish teal / antique
-   gold / cream / blush palette, soft cream background. Storefront tokens are
-   semantic (`--brand`, `--brand-deep`, `--brand-soft`, `--accent`,
-   `--accent-light`, `--accent-deep`, `--blush`) so the palette can be swapped
-   without touching rules; the admin console mirrors them as `--a-maroon`
-   (teal), `--a-gold`, `--a-sidebar`. Admin prioritises usability.
+2. Keep brand tokens consistent: LASUTRA uses a modern monochrome "ink + paper"
+   theme — near-black `--brand`/`--brand-deep`, off-white `--cream`, and a single
+   signal-orange `--accent`. Display headings use **Space Grotesk**, body copy
+   uses **Inter**. Storefront tokens are semantic (`--brand`, `--brand-deep`,
+   `--brand-soft`, `--accent`, `--accent-light`, `--accent-deep`, `--blush`) so
+   the palette can be swapped without touching rules; the admin console mirrors
+   them as `--a-maroon`, `--a-gold`, `--a-sidebar`. Admin prioritises usability.
 3. When changing the order schema, update the status list AND all admin/frontend
    renderers.
 4. Quote dotenv values containing `#`.

@@ -19,7 +19,7 @@ const generateOrderNumber = () => {
 
 /**
  * Locks the requested product rows and reserves stock. `SELECT ... FOR UPDATE`
- * serialises concurrent checkouts so two buyers cannot oversell the last saree.
+ * serialises concurrent checkouts so two buyers cannot oversell the last tee.
  */
 const reserveStock = async (client, items) => {
   const locked = new Map();

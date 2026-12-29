@@ -13,7 +13,7 @@
         <div class="cart-line-name"><a href="product.html?id=${item.productId}">${escapeHtml(item.product.name)}</a></div>
         <div class="cart-line-variant">
           ${item.size ? `Size: ${escapeHtml(item.size)}` : ''}${item.size && item.color ? ' · ' : ''}${item.color ? escapeHtml(item.color) : ''}
-          ${!item.size && !item.color ? 'Standard drape' : ''}
+          ${!item.size && !item.color ? 'Standard fit' : ''}
         </div>
         <div class="cart-line-actions">
           <div class="qty">
@@ -35,7 +35,7 @@
     if (!Store.state.user) {
       root().innerHTML = emptyState({
         title: 'Sign in to view your bag',
-        message: 'Your bag is saved to your Zaraz account so it follows you across devices.',
+        message: 'Your bag is saved to your LASUTRA account so it follows you across devices.',
         actionLabel: 'Sign in',
         actionHref: 'login.html',
         icon: 'user',
@@ -46,7 +46,7 @@
     if (!cart.items.length) {
       root().innerHTML = emptyState({
         title: 'Your bag is empty',
-        message: 'Add a saree you love and it will appear here, ready for checkout.',
+        message: 'Add a tee you love and it will appear here, ready for checkout.',
         actionLabel: 'Explore the collection',
         actionHref: 'shop.html',
         icon: 'bag',

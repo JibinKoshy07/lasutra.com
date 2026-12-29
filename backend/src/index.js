@@ -30,7 +30,7 @@ const start = async () => {
 
   const app = createApp();
   const server = app.listen(env.port, () => {
-    console.log(`[boot] Zaraz Boutique API listening on port ${env.port} (${env.nodeEnv})`);
+    console.log(`[boot] LASUTRA API listening on port ${env.port} (${env.nodeEnv})`);
   });
 
   const shutdown = async (signal) => {

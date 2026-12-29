@@ -36,7 +36,7 @@
         </div>
 
         <div>
-          <span class="eyebrow">${escapeHtml(product.categoryName || 'Saree')}</span>
+          <span class="eyebrow">${escapeHtml(product.categoryName || 'Tee')}</span>
           <h1 style="font-size:clamp(1.6rem,3vw,2.2rem)">${escapeHtml(product.name)}</h1>
           <div class="product-rating" style="margin-bottom:6px">
             <span class="stars">${stars(product.rating)}</span>
@@ -55,7 +55,7 @@
 
           ${product.sizes && product.sizes.length ? `
             <div class="option-group" style="margin-top:22px">
-              <span>Size / Blouse</span>
+              <span>Size</span>
               <div class="option-row">${product.sizes
                 .map((size) => `<button type="button" class="option ${size === state.size ? 'active' : ''}" data-size="${escapeHtml(size)}">${escapeHtml(size)}</button>`)
                 .join('')}</div>
@@ -86,9 +86,9 @@
           </div>
 
           <div class="detail-notes">
-            <div class="detail-note">${ICONS.truck}<span>Free shipping on orders above ₹4,999 · dispatched in 24 hours</span></div>
-            <div class="detail-note">${ICONS.shield}<span>Authentic handloom with an unstitched blouse piece included</span></div>
-            <div class="detail-note">${ICONS.clock}<span>Easy 7-day returns on unused, untagged sarees</span></div>
+            <div class="detail-note">${ICONS.truck}<span>Free shipping on orders over ₹1,499 · dispatched within 24 hours</span></div>
+            <div class="detail-note">${ICONS.shield}<span>240 GSM organic cotton — pre-shrunk and true to size</span></div>
+            <div class="detail-note">${ICONS.clock}<span>Easy 30-day returns on unworn, untagged tees</span></div>
           </div>
         </div>
       </div>
@@ -106,7 +106,7 @@
           <dl class="detail-meta" style="max-width:760px">
             <div><dt>Fabric</dt><dd>${escapeHtml(product.fabric || '—')}</dd></div>
             <div><dt>Category</dt><dd>${escapeHtml(product.categoryName || '—')}</dd></div>
-            <div><dt>Saree length</dt><dd>5.5 m · Blouse 0.8 m</dd></div>
+            <div><dt>Fit</dt><dd>Relaxed regular fit</dd></div>
             <div><dt>Available colours</dt><dd>${(product.colors || []).map(escapeHtml).join(', ') || '—'}</dd></div>
             <div><dt>Available sizes</dt><dd>${(product.sizes || []).map(escapeHtml).join(', ') || '—'}</dd></div>
             <div><dt>SKU</dt><dd>${escapeHtml(product.sku || '—')}</dd></div>
@@ -114,11 +114,11 @@
         </div>
         <div class="tab-panel" data-panel="care">
           <ul class="muted" style="max-width:760px;display:grid;gap:8px">
-            <li>• Dry clean only for silks; gentle hand wash in cold water for cottons.</li>
-            <li>• Store wrapped in a soft muslin cloth, away from direct sunlight.</li>
-            <li>• Refold along a different line every few months to protect the zari.</li>
-            <li>• Dispatched within 24 hours; delivery in 3–6 working days across India.</li>
-            <li>• 7-day returns on unused sarees with tags and packaging intact.</li>
+            <li>• Machine wash cold, inside out, on a gentle cycle.</li>
+            <li>• Line dry in shade — skip the tumble dryer to protect the fit.</li>
+            <li>• Iron on low heat and never directly over a print.</li>
+            <li>• Dispatched within 24 hours; delivery in 2–4 working days across India.</li>
+            <li>• 30-day returns on unworn tees with tags and packaging intact.</li>
           </ul>
         </div>
       </section>
@@ -137,7 +137,7 @@
     document.querySelector('[data-breadcrumb]').innerHTML = `
       <a href="index.html">Home</a><span class="sep">/</span>
       <a href="shop.html">Shop</a><span class="sep">/</span>
-      <a href="shop.html?category=${product.categoryId || ''}">${escapeHtml(product.categoryName || 'Saree')}</a>
+      <a href="shop.html?category=${product.categoryId || ''}">${escapeHtml(product.categoryName || 'Tee')}</a>
       <span class="sep">/</span><span>${escapeHtml(product.name)}</span>`;
   };
 
@@ -218,9 +218,9 @@
     const id = window.UI.query('id');
     if (!id) {
       root().innerHTML = emptyState({
-        title: 'Saree not found',
-        message: 'The link you followed did not include a saree. Browse the collection instead.',
-        actionLabel: 'Browse all sarees',
+        title: 'Tee not found',
+        message: 'The link you followed did not include a tee. Browse the collection instead.',
+        actionLabel: 'Browse all tees',
         actionHref: 'shop.html',
         icon: 'search',
       });
@@ -236,12 +236,12 @@
       state.quantity = 1;
       render();
       mountEvents();
-      document.title = `${product.name} — Zaraz Boutique`;
+      document.title = `${product.name} — LASUTRA`;
     } catch (err) {
       root().innerHTML = emptyState({
-        title: 'Saree not found',
-        message: err.message || 'This saree is no longer available.',
-        actionLabel: 'Browse all sarees',
+        title: 'Tee not found',
+        message: err.message || 'This tee is no longer available.',
+        actionLabel: 'Browse all tees',
         actionHref: 'shop.html',
         icon: 'search',
       });

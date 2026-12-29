@@ -81,7 +81,7 @@
     if (!cart.items.length) {
       root().innerHTML = emptyState({
         title: 'Your bag is empty',
-        message: 'Add a saree to your bag before checking out.',
+        message: 'Add a tee to your bag before checking out.',
         actionLabel: 'Explore the collection',
         actionHref: 'shop.html',
         icon: 'bag',

@@ -1,6 +1,6 @@
-# Zaraz Boutique
+# LASUTRA
 
-A premium Indian saree e-commerce application: an elegant customer storefront
+A modern t-shirt e-commerce application: a clean, monochrome storefront
 plus a separate admin console, backed by a real PostgreSQL database.
 
 - **Storefront** - home, shop, product, cart, checkout, order confirmation,
@@ -240,4 +240,4 @@ included nginx config shows one way).
 
 ## 9. License
 
-Provided as-is for the Zaraz Boutique project.
+Provided as-is for the LASUTRA project.

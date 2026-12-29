@@ -82,7 +82,7 @@
   const renderCategoryFilters = () => {
     const host = document.querySelector('[data-category-filters]');
     const rows = [
-      `<li><label><input type="radio" name="cat" value="" ${!filters.category ? 'checked' : ''} /> All sarees</label></li>`,
+      `<li><label><input type="radio" name="cat" value="" ${!filters.category ? 'checked' : ''} /> All tees</label></li>`,
     ];
     categories.forEach((category) => {
       rows.push(
@@ -136,9 +136,9 @@
       });
       totalPages = pagination.pages;
       countHost.textContent = pagination.total
-        ? `${pagination.total} saree${pagination.total > 1 ? 's' : ''} found`
-        : 'No sarees found';
-      Store.renderProducts(host, products, 'Try widening your filters or search for a different weave.');
+        ? `${pagination.total} tee${pagination.total > 1 ? 's' : ''} found`
+        : 'No tees found';
+      Store.renderProducts(host, products, 'Try widening your filters or search for a different style.');
       renderPagination(pagination);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {

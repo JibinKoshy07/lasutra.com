@@ -105,7 +105,7 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><h2>Top selling sarees</h2></div>
+        <div class="card-head"><h2>Top selling tees</h2></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Product</th><th>Units sold</th><th>Revenue</th><th>Stock</th></tr></thead>

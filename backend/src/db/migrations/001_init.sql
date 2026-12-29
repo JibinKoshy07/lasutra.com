@@ -1,4 +1,4 @@
--- Zaraz Boutique core schema
+-- LASUTRA core schema
 -- Money is stored as NUMERIC(10,2); every FK is explicit so cascade rules stay visible.
 
 CREATE TABLE IF NOT EXISTS admins (

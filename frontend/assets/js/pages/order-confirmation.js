@@ -9,7 +9,7 @@
       <div class="confirm-hero">
         <div class="confirm-icon">${ICONS.check}</div>
         <span class="eyebrow">Thank you for your order</span>
-        <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Your saree is on its way</h1>
+        <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Your order is on its way</h1>
         <p class="muted">We have received your order and will confirm it shortly.</p>
         <div class="order-ref">Order ${escapeHtml(order.orderNumber)}</div>
       </div>
@@ -53,7 +53,7 @@
                   <div class="tl-dot">${ICONS.check}</div>
                   <div>
                     <div class="tl-status">${escapeHtml(entry.status)}</div>
-                    <div class="tl-time">${dateTime(entry.createdAt)} · ${escapeHtml(entry.actor === 'customer' ? 'You' : 'Zaraz team')}</div>
+                    <div class="tl-time">${dateTime(entry.createdAt)} · ${escapeHtml(entry.actor === 'customer' ? 'You' : 'LASUTRA team')}</div>
                     ${entry.note ? `<div class="tl-note">${escapeHtml(entry.note)}</div>` : ''}
                   </div>
                 </div>`
@@ -110,7 +110,7 @@
     try {
       const { order } = await API.order(id);
       render(order);
-      document.title = `Order ${order.orderNumber} — Zaraz Boutique`;
+      document.title = `Order ${order.orderNumber} — LASUTRA`;
     } catch (err) {
       root().innerHTML = emptyState({
         title: 'Order not found',
