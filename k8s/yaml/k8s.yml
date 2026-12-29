@@ -99,6 +99,21 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         seccompProfile: { type: RuntimeDefault }
+      initContainers:
+        # local-path volumes are root-owned; make the data dir writable by the
+        # postgres user (uid 70 in the alpine image). Safe to run every start.
+        - name: fix-data-perms
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - mkdir -p /var/lib/postgresql/data/pgdata && chown -R 70:70 /var/lib/postgresql/data
+          securityContext:
+            runAsUser: 0
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
       containers:
         - name: postgres
           image: postgres:16-alpine
@@ -123,17 +138,20 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
+          startupProbe:            # up to 5 min for first-boot initdb on slow ARM disks
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            periodSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             exec:
               command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
-            initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             exec:
               command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
-            initialDelaySeconds: 30
             periodSeconds: 20
-            failureThreshold: 5
+            failureThreshold: 6
           resources:
             requests: { cpu: 100m, memory: 128Mi }
             limits: { memory: 512Mi }
