@@ -9,11 +9,18 @@ const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/av
 
 fs.mkdirSync(env.storage.uploadDir, { recursive: true });
 
-const extensionFor = (file) => {
-  const fromName = path.extname(file.originalname || '').toLowerCase();
-  if (fromName && fromName.length <= 6) return fromName;
-  return `.${(file.mimetype || 'image/jpeg').split('/')[1] || 'jpg'}`;
+const MIME_EXTENSIONS = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+  'image/avif': '.avif',
+  'image/gif': '.gif',
 };
+
+// Extension comes from the whitelisted MIME type, never the client-supplied
+// filename, so an upload cannot be stored as .html/.svg and later served as
+// active content (stored XSS).
+const extensionFor = (file) => MIME_EXTENSIONS[file.mimetype] || '.jpg';
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, env.storage.uploadDir),

@@ -60,6 +60,10 @@ const createApp = () => {
     express.static(env.storage.uploadDir, {
       maxAge: '7d',
       setHeaders: (res, filePath) => {
+        // Uploads are user-supplied: never let the browser treat them as a
+        // document that can run script, even if a bad file slips through.
+        res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+        res.setHeader('X-Content-Type-Options', 'nosniff');
         if (path.extname(filePath).toLowerCase() === '.avif') {
           res.setHeader('Content-Type', 'image/avif');
         }

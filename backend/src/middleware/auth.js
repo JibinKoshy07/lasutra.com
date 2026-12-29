@@ -12,9 +12,11 @@ const signToken = (payload) =>
   jwt.sign(payload, env.jwt.secret, {
     expiresIn: env.jwt.expiresIn,
     issuer: env.jwt.issuer,
+    algorithm: 'HS256',
   });
 
-const verifyToken = (token) => jwt.verify(token, env.jwt.secret, { issuer: env.jwt.issuer });
+const verifyToken = (token) =>
+  jwt.verify(token, env.jwt.secret, { issuer: env.jwt.issuer, algorithms: ['HS256'] });
 
 /**
  * Populates `req.auth` from a Bearer token when one is present and valid.
