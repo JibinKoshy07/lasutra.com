@@ -315,11 +315,15 @@ metadata:
   namespace: lasutra
   labels: { app: web }
 spec:
+  # Exposed on a fixed node port so the URL is stable across restarts and
+  # re-applies (still also reachable through the Ingress on 80/443).
+  type: NodePort
   selector: { app: web }
   ports:
     - name: http
       port: 80
       targetPort: http
+      nodePort: 31258
 ---
 # --- Ingress (k3s Traefik). Everything goes to the web pod, which proxies
 # --- /api and /uploads to the API, so the API is never exposed directly.
