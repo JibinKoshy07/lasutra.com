@@ -7,12 +7,14 @@ This assumes the **k3s defaults**: the `traefik` ingress class and the
 `local-path` storage class. Images are built from `./backend` and `./frontend`.
 
 ```
-Browser -> Ingress (traefik) -> web (nginx :80) -> static storefront + admin
-                                              -> /api, /uploads -> api (:4000) -> db (:5432)
+Browser -> Ingress (traefik) --+-- /            --> web (nginx :80)   storefront + admin
+                               +-- /api         --> api (:4000)  --> db (:5432)
+                               +-- /uploads     --> api (:4000)
 ```
 
-The API is **not** exposed directly: the web pod proxies `/api` and `/uploads`
-to it, so every response also gets nginx's security headers.
+Host `lasutra.com`: the app is served at `/` and the API at `/api` (plus
+`/uploads` for product images). Traefik serves it on 80/443; the backend
+Services stay ClusterIP (no fixed NodePort).
 
 ---
 

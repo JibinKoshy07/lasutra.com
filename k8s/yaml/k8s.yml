@@ -31,12 +31,15 @@ data:
   DB_USER: "lasutra_user"
   DB_POOL_MAX: "10"
   DB_SSL: "false"
-  # Public origin used for uploaded-image URLs and CORS. Change this (and the
-  # Ingress host below) if you serve the site on a different domain.
-  API_PUBLIC_URL: "https://www.lasutra.in"
-  ALLOWED_ORIGINS: "https://www.lasutra.in,https://lasutra.in"
+  # Empty => uploaded-image URLs are returned as relative "/uploads/..." paths,
+  # so they work on ANY host, port or scheme. Set a full origin (e.g.
+  # https://lasutra.com) only if you serve uploads from a separate host.
+  API_PUBLIC_URL: ""
+  # Same-origin through the ingress; permissive so it also works on any
+  # host/port (auth uses Bearer tokens, not cookies).
+  ALLOWED_ORIGINS: "*"
   JWT_EXPIRES_IN: "7d"
-  ADMIN_EMAIL: "admin@lasutra.in"
+  ADMIN_EMAIL: "admin@lasutra.com"
   ADMIN_NAME: "Store Admin"
   SEED_ON_START: "true"
   STORAGE_DRIVER: "local"
@@ -48,7 +51,7 @@ data:
   PAYMENT_UPI_ENABLED: "true"
   PAYMENT_CARD_ENABLED: "true"
   PAYMENT_UPI_VPA: "lasutra@upi"
-  CONTACT_FORM_EMAIL: "support@lasutra.in"
+  CONTACT_FORM_EMAIL: "support@lasutra.com"
   SHIPPING_FLAT_RATE: "0"
   SHIPPING_FREE_ABOVE: "0"
   RATE_LIMIT_MAX: "300"
@@ -333,24 +336,51 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: lasutra.in
+    - host: lasutra.com
       http:
         paths:
+          # API (backend) - /api and uploaded images
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port: { number: 4000 }
+          - path: /uploads
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port: { number: 4000 }
+          # App (storefront + admin) - everything else
           - path: /
             pathType: Prefix
             backend:
               service:
                 name: web
                 port: { number: 80 }
-    - host: www.lasutra.in
+    - host: www.lasutra.com
       http:
         paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port: { number: 4000 }
+          - path: /uploads
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port: { number: 4000 }
           - path: /
             pathType: Prefix
             backend:
               service:
                 name: web
                 port: { number: 80 }
+  # TLS (optional - enable with cert-manager):
   # tls:
-  #   - hosts: ["lasutra.in", "www.lasutra.in"]
+  #   - hosts: ["lasutra.com", "www.lasutra.com"]
   #     secretName: lasutra-tls

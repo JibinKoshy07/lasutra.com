@@ -86,8 +86,8 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
   Ingress). Secrets: `k8s/secret.example.yaml` -> copy to `k8s/secret.yaml`
   (gitignored). Runbook: `k8s/README.md`.
 - Assumes k3s defaults: `traefik` ingress class + `local-path` storage class.
-- Single entrypoint: Ingress -> `web` (nginx), which proxies `/api` and
-  `/uploads` to `api`. The API is never exposed directly.
+- Ingress host `lasutra.com`: `/` -> `web` (nginx), `/api` and `/uploads` ->
+  `api`. Backend Services are ClusterIP (no fixed NodePort).
 - Keep `api` at 1 replica: it runs migrations + seed on boot.
 - Images `jibu07/lasutra-api:1.1` / `jibu07/lasutra-web:1.1`; push to a registry
   or `docker save | sudo k3s ctr images import -` (imagePullPolicy IfNotPresent).
