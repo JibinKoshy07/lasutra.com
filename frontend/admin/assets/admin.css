@@ -85,11 +85,6 @@ img { max-width: 100%; display: block; }
 }
 .login-brand h1 { margin-bottom: 2px; }
 .login-brand p { color: var(--a-ink-soft); font-size: 0.85rem; margin: 0; }
-.login-hint {
-  margin-top: 22px; padding: 12px 14px; background: var(--a-bg);
-  border: 1px dashed var(--a-line); border-radius: var(--a-radius);
-  font-size: 0.78rem; color: var(--a-ink-soft);
-}
 
 /* ------------------------------- shell ----------------------------------- */
 
