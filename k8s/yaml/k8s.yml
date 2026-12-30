@@ -289,7 +289,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: web
-          image: jibu07/lasutra-web:1.2
+          image: jibu07/lasutra-web:1.3
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -89,7 +89,7 @@ sandbox URL) — a hardcoded URL breaks local dev whenever sandbox code is pulle
 - Ingress host `lasutra.com`: `/` -> `web` (nginx), `/api` and `/uploads` ->
   `api`. Backend Services are ClusterIP (no fixed NodePort).
 - Keep `api` at 1 replica: it runs migrations + seed on boot.
-- Images `jibu07/lasutra-api:1.1` / `jibu07/lasutra-web:1.2`; push to a registry
+- Images `jibu07/lasutra-api:1.1` / `jibu07/lasutra-web:1.3`; push to a registry
   or `docker save | sudo k3s ctr images import -` (imagePullPolicy IfNotPresent).
 
 ## Auth & security

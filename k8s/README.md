@@ -22,7 +22,7 @@ Services stay ClusterIP (no fixed NodePort).
 
 ```bash
 docker build -t jibu07/lasutra-api:1.1 ./backend
-docker build -t jibu07/lasutra-web:1.2 ./frontend
+docker build -t jibu07/lasutra-web:1.3 ./frontend
 ```
 
 ## 2. Make them available to k3s (choose one)
@@ -31,7 +31,7 @@ docker build -t jibu07/lasutra-web:1.2 ./frontend
 
 ```bash
 docker push jibu07/lasutra-api:1.1
-docker push jibu07/lasutra-web:1.2
+docker push jibu07/lasutra-web:1.3
 ```
 
 If the registry is private, add an `imagePullSecret` to both Deployments.
@@ -39,7 +39,7 @@ If the registry is private, add an `imagePullSecret` to both Deployments.
 **B. Import straight into k3s containerd** (single node, no registry):
 
 ```bash
-docker save jibu07/lasutra-api:1.1 jibu07/lasutra-web:1.2 | sudo k3s ctr images import -
+docker save jibu07/lasutra-api:1.1 jibu07/lasutra-web:1.3 | sudo k3s ctr images import -
 sudo k3s ctr images ls | grep lasutra
 ```
 
